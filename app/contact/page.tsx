@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { CheckCircle } from "lucide-react";
+import { businessAddress } from "@/data/business-address";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -31,6 +32,15 @@ export default function ContactPage() {
           <p className="mt-2 text-muted-foreground">
             For order-related questions, include your order number if you have one.
           </p>
+
+          <div className="mt-8">
+            <p className="font-medium">Address</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {businessAddress.street}
+              <br />
+              {businessAddress.city}, {businessAddress.state} {businessAddress.zip}
+            </p>
+          </div>
 
           <div className="mt-10 border border-border bg-card p-6 md:p-8">
             {submitted ? (
